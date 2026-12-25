@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\OrderPlaced;
+use Illuminate\Support\Facades\Mail;
 use App\Enums\OrderStatus;
 use App\Http\Requests\OrderRequest;
 use App\Models\Order;
@@ -56,7 +58,7 @@ class OrderController extends Controller
         $data = $request->validated();
 
         // Transaction : si une étape échoue, TOUT est annulé (stock et commande)
-        DB::transaction(function () use ($request, $data) {
+        $order = DB::transaction(function () use ($request, $data) {
             // lockForUpdate : bloque la ligne pour éviter que deux achats simultanés vendent le même dernier article
             $product = Product::lockForUpdate()->findOrFail($data['product_id']);
 
@@ -68,7 +70,7 @@ class OrderController extends Controller
 
             $product->update(['stock' => $product->stock - $data['quantity']]);
 
-            $request->user()->orders()->create([
+            return $request->user()->orders()->create([
                 'product_id' => $product->id,
                 'quantity' => $data['quantity'],
                 'unit_price' => $product->price, // prix figé au moment de l'achat
@@ -76,6 +78,8 @@ class OrderController extends Controller
                 'notes' => $data['notes'] ?? null,
             ]);
         });
+
+        Mail::to($request->user())->send(new OrderPlaced($order->load(['user', 'product'])));
 
         return redirect()->route('orders.index')->with('success', 'Commande enregistrée.');
     }
