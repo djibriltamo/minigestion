@@ -7,7 +7,11 @@
         <h1 class="text-2xl font-bold">Employés et paie</h1>
         <p class="text-sm text-slate-500">{{ $employees->total() }} employé(s)</p>
     </div>
-    <a href="{{ route('employees.create') }}" class="btn-primary">+ Ajouter un employé</a>
+
+    <div class="flex gap-2">
+        <a href="{{ route('employees.create') }}" class="btn-primary">+ Ajouter un employé</a>
+        <a href="{{ route('employees.pdf', ['period' => $period]) }}" class="btn-secondary">⬇ Exporter en PDF</a>
+    </div>
 </div>
 
 {{-- Choix de la période --}}
@@ -74,6 +78,9 @@
                             @unless ($employee->is_active)<span class="text-xs text-slate-400">(inactif)</span>@endunless
                         </p>
                         <p class="text-xs text-slate-400">{{ $employee->email }}</p>
+                        @if ($employee->contract_path)
+                            <a href="{{ route('employees.contract', $employee) }}" class="text-xs text-indigo-600 hover:underline">📄 Contrat PDF</a>
+                        @endif
                     </td>
                     <td class="px-4 py-3 text-slate-500">{{ \App\Models\Employee::POSITIONS[$employee->position] ?? $employee->position }}</td>
                     <td class="px-4 py-3 font-medium">{{ number_format($employee->salary, 2, ',', ' ') }} €</td>
