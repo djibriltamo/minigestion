@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *))
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
@@ -17,3 +19,53 @@
     .btn-danger { @apply inline-flex items-center rounded-lg bg-red-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-red-500; }
     .btn-edit { @apply inline-flex items-center rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-amber-400; }
 }
+
+/* Palette inversée en thème sombre */
+.dark {
+    color-scheme: dark;
+
+    --color-slate-50: #172033;
+    --color-slate-100: #0f172a;
+    --color-slate-200: #334155;
+    --color-slate-300: #475569;
+    --color-slate-500: #94a3b8;
+    --color-slate-600: #cbd5e1;
+    --color-slate-700: #e2e8f0;
+    --color-slate-800: #f1f5f9;
+
+    --color-indigo-50: #1e1b4b;
+    --color-indigo-100: #312e81;
+    --color-indigo-200: #3730a3;
+    --color-indigo-500: #818cf8;
+    --color-indigo-600: #6366f1;
+    --color-indigo-700: #a5b4fc;
+
+    --color-green-50: #052e16;
+    --color-green-100: #14532d;
+    --color-green-200: #166534;
+    --color-green-600: #4ade80;
+    --color-green-700: #86efac;
+    --color-green-800: #bbf7d0;
+
+    --color-amber-100: #451a03;
+    --color-amber-600: #fbbf24;
+    --color-amber-700: #fcd34d;
+
+    --color-red-50: #450a0a;
+    --color-red-100: #7f1d1d;
+    --color-red-200: #991b1b;
+    --color-red-500: #f87171;
+    --color-red-600: #ef4444;
+    --color-red-700: #fca5a5;
+    --color-red-800: #fecaca;
+
+    --color-blue-100: #1e3a8a;
+    --color-blue-700: #93c5fd;
+}
+
+/* Le blanc n'est PAS redéfini en variable : "text-white" doit rester blanc sur les boutons colorés */
+.dark .bg-white { background-color: #1e293b; }
+.dark .input { background-color: #0f172a; }
+.dark .input:disabled { background-color: #172033; }
+.dark .btn-secondary { background-color: #1e293b; }
+.dark .btn-secondary:hover { background-color: #334155; }
