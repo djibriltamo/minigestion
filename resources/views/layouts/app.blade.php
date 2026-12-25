@@ -22,7 +22,10 @@
 <body class="min-h-screen bg-slate-100 text-slate-800">
     <nav class="border-b border-slate-200 bg-white">
         <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-            <a href="{{ url('/') }}" class="text-lg font-bold text-indigo-600">MiniGestion</a>
+            <a href="{{ url('/') }}" class="flex items-center gap-2 text-lg font-bold text-indigo-600">
+                <x-logo class="h-8 w-8" />
+                <span>MiniGestion</span>
+            </a>
 
             <div class="flex items-center gap-4 text-sm">
 
