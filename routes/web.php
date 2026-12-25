@@ -13,6 +13,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/products');
 
+Route::get('/locale/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['fr', 'en'], true), 404);
+    session(['locale' => $locale]);
+
+    return back();
+})->name('locale');
+
 // 1) Invités uniquement : inscription et connexion
 Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
