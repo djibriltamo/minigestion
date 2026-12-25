@@ -20,7 +20,7 @@ class EmployeeController extends Controller
         $employees = Employee::query()
             // on ne charge que le paiement de la période affichée
             ->with(['payments' => fn ($q) => $q->where('period', $period)])
-            ->orderBy('name')
+            ->orderBy('created_at', 'DESC')
             ->paginate(10)
             ->withQueryString();
 

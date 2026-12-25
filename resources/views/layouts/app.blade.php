@@ -19,6 +19,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
+@auth
+    @include('partials.assistant')
+@endauth
 <body class="min-h-screen bg-slate-100 text-slate-800">
     <nav class="border-b border-slate-200 bg-white">
         <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
