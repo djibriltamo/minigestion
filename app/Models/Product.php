@@ -45,7 +45,7 @@ class Product extends Model
     // $product->formatted_price (la devise se change ici, en un seul endroit)
     protected function formattedPrice(): Attribute
     {
-        return Attribute::get(fn () => number_format($this->price, 2, ',', ' ') . ' €');
+        return Attribute::get(fn () => money($this->price));
     }
 
     public function stockClasses(): string
