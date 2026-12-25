@@ -7,6 +7,7 @@ use App\Http\Requests\EmployeeRequest;
 use App\Models\Employee;
 use App\Models\Payment;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class EmployeeController extends Controller
 {
@@ -62,5 +63,21 @@ class EmployeeController extends Controller
         $employee->delete();
 
         return redirect()->route('employees.index')->with('success', 'Employé supprimé(e).');
+    }
+
+    public function exportPdf(Request $request)
+    {
+        $period = Payment::normalizePeriod($request->query('period'));
+
+        $employees = Employee::query()
+            ->with(['payments' => fn ($q) => $q->where('period', $period)])
+            ->orderBy('name')
+            ->get();
+
+        $total = $employees->where('is_active', true)->sum('salary');
+
+        return Pdf::loadView('employees.pdf', compact('employees', 'period', 'total'))
+            ->setPaper('a4', 'landscape')
+            ->download("employes-{$period}.pdf");
     }
 }

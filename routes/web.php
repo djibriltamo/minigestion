@@ -64,6 +64,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin,super-admin'])->group(function () {
     Route::resource('employees', EmployeeController::class)->except('show');
     Route::post('/employees/{employee}/pay', [PaymentController::class, 'pay'])->name('employees.pay');
+    Route::get('/employees/export/pdf', [EmployeeController::class, 'exportPdf'])->name('employees.pdf');
 
     Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
     Route::post('/payments/bulk', [PaymentController::class, 'bulk'])->name('payments.bulk');

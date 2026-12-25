@@ -7,7 +7,11 @@
         <h1 class="text-2xl font-bold">Employés et paie</h1>
         <p class="text-sm text-slate-500">{{ $employees->total() }} employé(s)</p>
     </div>
-    <a href="{{ route('employees.create') }}" class="btn-primary">+ Ajouter un employé</a>
+
+    <div class="flex gap-2">
+        <a href="{{ route('employees.create') }}" class="btn-primary">+ Ajouter un employé</a>
+        <a href="{{ route('employees.pdf', ['period' => $period]) }}" class="btn-secondary">⬇ Exporter en PDF</a>
+    </div>
 </div>
 
 {{-- Choix de la période --}}
