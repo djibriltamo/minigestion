@@ -109,13 +109,8 @@ class OrderController extends Controller
         if ($order->status->isFinal()) {
             return $this->closed();
         }
-        
+
         $previousStatus = $order->status;
-
-        if ($order->status !== $previousStatus && $order->user_id !== $request->user()->id) {
-            $order->user->notify(new OrderStatusChanged($order));
-        }
-
         $data = $request->validated();
 
         DB::transaction(function () use ($request, $order, $data) {
@@ -140,11 +135,16 @@ class OrderController extends Controller
 
             $order->save();
 
+
             // Statut « Annulée » choisi par un admin : on remet tout en stock
             if ($order->status === OrderStatus::Cancelled) {
                 $product->update(['stock' => $product->stock + $order->quantity]);
             }
         });
+
+        if ($order->status !== $previousStatus && $order->user_id !== $request->user()->id) {
+            $order->user->notify(new OrderStatusChanged($order));
+        }
 
         return redirect()->route('orders.index')->with('success', 'Commande modifiée.');
     }
