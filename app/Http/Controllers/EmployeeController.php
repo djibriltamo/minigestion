@@ -8,6 +8,8 @@ use App\Models\Employee;
 use App\Models\Payment;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class EmployeeController extends Controller
 {
@@ -37,9 +39,15 @@ class EmployeeController extends Controller
 
     public function store(EmployeeRequest $request)
     {
-        Employee::create($request->validated());
+        $data = $request->safe()->except('contract');
 
-        return redirect()->route('employees.index')->with('success', 'Employé ajouté(e).');
+        if ($request->hasFile('contract')) {
+            $data['contract_path'] = $request->file('contract')->store('contracts', 'local');
+        }
+
+        Employee::create($data);
+
+        return redirect()->route('employees.index')->with('success', 'Employé ajouté.');
     }
 
     public function edit(Employee $employee)
@@ -49,9 +57,18 @@ class EmployeeController extends Controller
 
     public function update(EmployeeRequest $request, Employee $employee)
     {
-        $employee->update($request->validated());
+        $data = $request->safe()->except('contract');
 
-        return redirect()->route('employees.index')->with('success', 'Employé modifié(e).');
+        if ($request->hasFile('contract')) {
+            if ($employee->contract_path) {
+                Storage::disk('local')->delete($employee->contract_path);
+            }
+            $data['contract_path'] = $request->file('contract')->store('contracts', 'local');
+        }
+
+        $employee->update($data);
+
+        return redirect()->route('employees.index')->with('success', 'Employé modifié.');
     }
 
     public function destroy(Employee $employee)
@@ -60,9 +77,27 @@ class EmployeeController extends Controller
             return back()->with('error', 'Cet employé a un historique de paiements : désactivez-le plutôt que de le supprimer.');
         }
 
+        if ($employee->contract_path) {
+            Storage::disk('local')->delete($employee->contract_path);
+        }
+
         $employee->delete();
 
-        return redirect()->route('employees.index')->with('success', 'Employé supprimé(e).');
+        return redirect()->route('employees.index')->with('success', 'Employé supprimé.');
+    }
+
+    // Téléchargement : seul le routage protégé (admin) y mène
+    public function contract(Employee $employee)
+    {
+        abort_unless(
+            $employee->contract_path && Storage::disk('local')->exists($employee->contract_path),
+            404
+        );
+
+        return Storage::disk('local')->download(
+            $employee->contract_path,
+            'contrat-' . Str::slug($employee->name) . '.pdf'
+        );
     }
 
     public function exportPdf(Request $request)

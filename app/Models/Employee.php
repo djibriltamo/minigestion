@@ -19,7 +19,7 @@ class Employee extends Model
         'manager' => 'Manager',
     ];
 
-    protected $fillable = ['name', 'email', 'position', 'salary', 'payment_account', 'is_active'];
+    protected $fillable = ['name', 'email', 'position', 'salary', 'payment_account', 'is_active','contract_path'];
 
     protected function casts(): array
     {

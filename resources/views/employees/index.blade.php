@@ -78,6 +78,9 @@
                             @unless ($employee->is_active)<span class="text-xs text-slate-400">(inactif)</span>@endunless
                         </p>
                         <p class="text-xs text-slate-400">{{ $employee->email }}</p>
+                        @if ($employee->contract_path)
+                            <a href="{{ route('employees.contract', $employee) }}" class="text-xs text-indigo-600 hover:underline">📄 Contrat PDF</a>
+                        @endif
                     </td>
                     <td class="px-4 py-3 text-slate-500">{{ \App\Models\Employee::POSITIONS[$employee->position] ?? $employee->position }}</td>
                     <td class="px-4 py-3 font-medium">{{ number_format($employee->salary, 2, ',', ' ') }} €</td>

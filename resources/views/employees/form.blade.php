@@ -40,6 +40,19 @@
     </div>
 
     <div class="md:col-span-2">
+        <label for="contract" class="label">Contrat (PDF, 4 Mo max)</label>
+        <input id="contract" name="contract" type="file" accept="application/pdf"
+            class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-700 hover:file:bg-indigo-100">
+        @if ($employee->contract_path)
+            <p class="mt-2 text-xs text-slate-500">
+                <a href="{{ route('employees.contract', $employee) }}" class="text-indigo-600 hover:underline">Télécharger le contrat actuel</a>
+                (un nouvel envoi le remplace)
+            </p>
+        @endif
+        @error('contract')<p class="error">{{ $message }}</p>@enderror
+    </div>
+
+    <div class="md:col-span-2">
         <label class="flex items-center gap-2 text-sm">
             <input type="checkbox" name="is_active" value="1" class="rounded border-slate-300"
                    @checked(old('is_active', $employee->is_active))>

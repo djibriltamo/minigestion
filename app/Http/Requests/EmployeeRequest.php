@@ -40,6 +40,7 @@ class EmployeeRequest extends FormRequest
             'salary' => ['required', 'numeric', 'min:0', 'max:99999999'],
             'payment_account' => ['nullable', 'string', 'max:100'],
             'is_active' => ['boolean'],
+            'contract' => ['nullable', 'file', 'mimes:pdf', 'max:4096'],
         ];
     }
 
@@ -50,6 +51,7 @@ class EmployeeRequest extends FormRequest
             'position' => 'poste',
             'salary' => 'salaire',
             'payment_account' => 'compte de paiement',
+            'contract' => 'contrat',
         ];
     }
 
