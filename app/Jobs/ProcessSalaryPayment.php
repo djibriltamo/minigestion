@@ -2,14 +2,14 @@
 
 namespace App\Jobs;
 
+use App\Enums\PaymentStatus;
 use App\Models\Employee;
 use App\Models\User;
+use App\Notifications\SalaryPaymentFailed;
 use App\Services\SalaryPaymentService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
-use App\Enums\PaymentStatus;
-use App\Notifications\SalaryPaymentFailed;
 use Throwable;
 
 class ProcessSalaryPayment implements ShouldQueue
@@ -17,6 +17,7 @@ class ProcessSalaryPayment implements ShouldQueue
     use Queueable;
 
     public int $tries = 3;    // 3 tentatives maximum en cas d'erreur inattendue
+
     public int $backoff = 5;  // 5 secondes d'attente entre deux tentatives
 
     // On passe des identifiants (pas des objets) : le job est stocké en base et lu plus tard
@@ -24,8 +25,7 @@ class ProcessSalaryPayment implements ShouldQueue
         public int $employeeId,
         public string $period,
         public ?int $paidBy = null,
-    ) {
-    }
+    ) {}
 
     public function handle(SalaryPaymentService $payments): void
     {

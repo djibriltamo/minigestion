@@ -11,9 +11,7 @@ use Illuminate\Support\Facades\DB;
 class SalaryPaymentService
 {
     // Laravel injecte automatiquement la passerelle (voir AppServiceProvider)
-    public function __construct(private PaymentGateway $gateway)
-    {
-    }
+    public function __construct(private PaymentGateway $gateway) {}
 
     public function pay(Employee $employee, string $period, ?User $by = null): Payment
     {

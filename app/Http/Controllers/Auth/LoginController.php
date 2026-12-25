@@ -17,12 +17,12 @@ class LoginController extends Controller
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
-            'password' => ['required']
+            'password' => ['required'],
         ]);
 
-        if(Auth::attempt($credentials, $request->boolean('remember')))
-        {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+
             return redirect()->intended(route('tasks.index'));
         }
 
@@ -31,7 +31,7 @@ class LoginController extends Controller
 
     public function destroy(Request $request)
     {
-        AUth::logout();
+        Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

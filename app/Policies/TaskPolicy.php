@@ -5,7 +5,6 @@ namespace App\Policies;
 use App\Enums\Role;
 use App\Models\Task;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class TaskPolicy
 {
@@ -14,7 +13,7 @@ class TaskPolicy
      */
     public function viewAny(User $user): bool
     {
-        return true; //Tout utilisateur pourra consulter
+        return true; // Tout utilisateur pourra consulter
     }
 
     /**
@@ -67,10 +66,9 @@ class TaskPolicy
 
     public function manages(User $user, Task $task)
     {
-        if ($user->hasRole(Role::Visitor))
-            {
-                return false;
-            }
+        if ($user->hasRole(Role::Visitor)) {
+            return false;
+        }
 
         return $user->isAdmin() || $task->user_id === $user->id;
     }

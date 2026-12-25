@@ -28,6 +28,6 @@ class RegisterController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('tasks.index')->with('success', 'Bienvenue, ' . $user->name . ' !');
+        return redirect()->route('tasks.index')->with('success', 'Bienvenue, '.$user->name.' !');
     }
 }

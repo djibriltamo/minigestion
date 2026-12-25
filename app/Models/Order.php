@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,10 +11,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-
 class Order extends Model
 {
-    /** @use HasFactory<\Database\Factories\OrderFactory> */
+    /** @use HasFactory<OrderFactory> */
     use HasFactory;
 
     protected $attributes = [
@@ -43,7 +43,7 @@ class Order extends Model
     // $order->reference : CMD-00042
     protected function reference(): Attribute
     {
-        return Attribute::get(fn () => 'CMD-' . Str::padLeft((string) $this->id, 5, '0'));
+        return Attribute::get(fn () => 'CMD-'.Str::padLeft((string) $this->id, 5, '0'));
     }
 
     // $order->total : prix figé x quantité

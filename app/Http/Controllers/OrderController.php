@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\OrderPlaced;
-use Illuminate\Support\Facades\Mail;
 use App\Enums\OrderStatus;
 use App\Http\Requests\OrderRequest;
+use App\Mail\OrderPlaced;
 use App\Models\Order;
 use App\Models\Product;
+use App\Notifications\OrderStatusChanged;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
-use App\Notifications\OrderStatusChanged;
 
 class OrderController extends Controller
 {
@@ -134,7 +134,6 @@ class OrderController extends Controller
             }
 
             $order->save();
-
 
             // Statut « Annulée » choisi par un admin : on remet tout en stock
             if ($order->status === OrderStatus::Cancelled) {

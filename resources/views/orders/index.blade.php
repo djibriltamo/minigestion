@@ -4,7 +4,7 @@
 @section('content')
 @php($isAdmin = auth()->user()->isAdmin())
 
-<div class="mb-6 flex items-center justify-between">
+<div class="page-header">
     <div>
         <h1 class="text-2xl font-bold">{{ $isAdmin ? 'Toutes les commandes' : 'Mes commandes' }}</h1>
         <p class="text-sm text-slate-500">{{ $orders->total() }} commande(s)</p>
@@ -27,8 +27,8 @@
     @endif
 </form>
 
-<div class="overflow-hidden rounded-xl bg-white shadow">
-    <table class="min-w-full divide-y divide-slate-200 text-sm">
+<div class="overflow-x-auto rounded-xl bg-white shadow">
+    <table class="w-full min-w-[48rem] divide-y divide-slate-200 text-sm">
         <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
             <tr>
                 <th class="px-4 py-3">Référence</th>
