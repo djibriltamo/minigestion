@@ -33,6 +33,12 @@
                         <a href="{{ route('users.index') }}" class="hover:text-indigo-600">{{ __('Utilisateurs') }}</a>
                     @endcan
 
+                    <a href="{{ route('notifications.index') }}" class="relative hover:text-indigo-600" aria-label="Notifications">
+                        🔔
+                        @if ($unread = auth()->user()->unreadNotifications()->count())
+                            <span class="absolute -right-2 -top-2 rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white">{{ $unread }}</span>
+                        @endif
+                    </a>
                     <span class="text-slate-500">{{ auth()->user()->name }}</span>
                     <span class="rounded-full px-2.5 py-1 text-xs font-medium {{ auth()->user()->role->badgeClasses() }}">
                         {{ auth()->user()->role->label() }}

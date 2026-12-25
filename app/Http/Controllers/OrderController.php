@@ -13,6 +13,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
+use App\Notifications\OrderStatusChanged;
 
 class OrderController extends Controller
 {
@@ -107,6 +108,12 @@ class OrderController extends Controller
 
         if ($order->status->isFinal()) {
             return $this->closed();
+        }
+        
+        $previousStatus = $order->status;
+
+        if ($order->status !== $previousStatus && $order->user_id !== $request->user()->id) {
+            $order->user->notify(new OrderStatusChanged($order));
         }
 
         $data = $request->validated();
