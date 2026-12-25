@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
-    /** @use HasFactory<\Database\Factories\ProductFactory> */
+    /** @use HasFactory<ProductFactory> */
     use HasFactory;
 
     public const CATEGORIES = [
@@ -38,7 +39,7 @@ class Product extends Model
     protected function imageUrl(): Attribute
     {
         return Attribute::get(
-            fn () => $this->image_path ? asset('storage/' . $this->image_path) : null
+            fn () => $this->image_path ? asset('storage/'.$this->image_path) : null
         );
     }
 
@@ -63,8 +64,8 @@ class Product extends Model
         return $query->when($term, function ($q) use ($term) {
             $q->where(function ($q) use ($term) {
                 $q->where('name', 'like', "%{$term}%")
-                  ->orWhere('brand', 'like', "%{$term}%")
-                  ->orWhere('sku', 'like', "%{$term}%");
+                    ->orWhere('brand', 'like', "%{$term}%")
+                    ->orWhere('sku', 'like', "%{$term}%");
             });
         });
     }

@@ -1,15 +1,15 @@
 <?php
 
+use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\NotificationController;
-use App\Http\Controllers\AssistantController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -51,7 +51,7 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('users', UserController::class)
         ->only(['index', 'update', 'destroy'])
-        ->middleware('can:viewAny,' . User::class);
+        ->middleware('can:viewAny,'.User::class);
 
     Route::resource('orders', OrderController::class)->except('show');
     Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
@@ -60,8 +60,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.readAll');
     Route::post('/notifications/{id}/read', [NotificationController::class, 'read'])->name('notifications.read');
     Route::post('/assistant', AssistantController::class)
-    ->middleware('throttle:15,1')
-    ->name('assistant.ask');
+        ->middleware('throttle:15,1')
+        ->name('assistant.ask');
 });
 
 // 5) Paie : admin et super-admin uniquement

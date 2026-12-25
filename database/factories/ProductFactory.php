@@ -18,10 +18,10 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'sku' => 'PRD-' . strtoupper(fake()->unique()->bothify('????####')),
+            'sku' => 'PRD-'.strtoupper(fake()->unique()->bothify('????####')),
             'name' => ucfirst(fake()->words(3, true)),
             'brand' => fake()->randomElement(['Samsung', 'Apple', 'Lenovo', 'HP', 'Xiaomi', 'Logitech', 'Philips']),
-            'category' => array_rand(\App\Models\Product::CATEGORIES),
+            'category' => array_rand(Product::CATEGORIES),
             'description' => fake()->paragraph(),
             'price' => fake()->randomFloat(2, 5, 1500),
             'stock' => fake()->numberBetween(0, 100),

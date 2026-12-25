@@ -17,8 +17,7 @@ class SetLocale
     {
         $locale = session('locale', config('app.locale'));
 
-        if (in_array($locale, ['fr', 'en'], true))
-        {
+        if (in_array($locale, ['fr', 'en'], true)) {
             app()->setLocale($locale);
 
         }

@@ -4,7 +4,6 @@ namespace App\Notifications;
 
 use App\Models\Payment;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -32,7 +31,7 @@ class SalaryPaymentFailed extends Notification
 
     /**
      * Get the mail representation of the notification.
-     
+
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
@@ -40,7 +39,7 @@ class SalaryPaymentFailed extends Notification
             ->action('Notification Action', url('/'))
             ->line('Thank you for using our application!');
     }
-    */
+     */
 
     /**
      * Get the array representation of the notification.

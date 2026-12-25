@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Task;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,11 +19,11 @@ class TaskFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => \App\Models\User::factory(),
+            'user_id' => User::factory(),
             'title' => fake()->sentence(4),
             'description' => fake()->paragraph(),
-            'status' => fake()->randomElement(array_keys(\App\Models\Task::STATUSES)),
-            'priority' => fake()->randomElement(array_keys(\App\Models\Task::PRIORITIES)),
+            'status' => fake()->randomElement(array_keys(Task::STATUSES)),
+            'priority' => fake()->randomElement(array_keys(Task::PRIORITIES)),
             'due_date' => fake()->dateTimeBetween('now', '+2 months'),
         ];
     }

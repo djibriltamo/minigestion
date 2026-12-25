@@ -6,8 +6,8 @@ use App\Enums\PaymentStatus;
 use App\Http\Requests\EmployeeRequest;
 use App\Models\Employee;
 use App\Models\Payment;
-use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -96,7 +96,7 @@ class EmployeeController extends Controller
 
         return Storage::disk('local')->download(
             $employee->contract_path,
-            'contrat-' . Str::slug($employee->name) . '.pdf'
+            'contrat-'.Str::slug($employee->name).'.pdf'
         );
     }
 

@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ProductRequest;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Cache;
 
 class ProductController extends Controller
 {
@@ -55,7 +55,7 @@ class ProductController extends Controller
         Cache::forget('products.brands');
 
         $data = $request->safe()->except('image');
-        $data['sku'] = 'PRD-' . Str::upper(Str::random(8));
+        $data['sku'] = 'PRD-'.Str::upper(Str::random(8));
 
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('products', 'public');
@@ -112,8 +112,7 @@ class ProductController extends Controller
 
     private function brands()
     {
-        return Cache::remember('products.brands', 600, fn () =>
-            Product::whereNotNull('brand')->distinct()->orderBy('brand')->pluck('brand')
+        return Cache::remember('products.brands', 600, fn () => Product::whereNotNull('brand')->distinct()->orderBy('brand')->pluck('brand')
         );
     }
 }

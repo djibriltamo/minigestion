@@ -34,8 +34,8 @@ class EmployeeRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255',
-                        Rule::unique('employees', 'email')->ignore($this->route('employee')),
-                        ],
+                Rule::unique('employees', 'email')->ignore($this->route('employee')),
+            ],
             'position' => ['required', Rule::in(array_keys(Employee::POSITIONS))],
             'salary' => ['required', 'numeric', 'min:0', 'max:99999999'],
             'payment_account' => ['nullable', 'string', 'max:100'],
@@ -54,5 +54,4 @@ class EmployeeRequest extends FormRequest
             'contract' => 'contrat',
         ];
     }
-
 }
