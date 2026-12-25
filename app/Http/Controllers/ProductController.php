@@ -7,6 +7,7 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 class ProductController extends Controller
 {
@@ -51,6 +52,8 @@ class ProductController extends Controller
 
     public function store(ProductRequest $request)
     {
+        Cache::forget('products.brands');
+
         $data = $request->safe()->except('image');
         $data['sku'] = 'PRD-' . Str::upper(Str::random(8));
 
@@ -73,6 +76,8 @@ class ProductController extends Controller
 
     public function update(ProductRequest $request, Product $product)
     {
+        Cache::forget('products.brands');
+
         $data = $request->safe()->except('image');
 
         if ($request->hasFile('image')) {
@@ -90,6 +95,8 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
+        Cache::forget('products.brands');
+
         if ($product->orders()->exists()) {
             return back()->with('error', 'Impossible de supprimer ce produit : il a des commandes.');
         }
@@ -105,6 +112,8 @@ class ProductController extends Controller
 
     private function brands()
     {
-        return Product::whereNotNull('brand')->distinct()->orderBy('brand')->pluck('brand');
+        return Cache::remember('products.brands', 600, fn () =>
+            Product::whereNotNull('brand')->distinct()->orderBy('brand')->pluck('brand')
+        );
     }
 }

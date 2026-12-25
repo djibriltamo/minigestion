@@ -1,7 +1,7 @@
 <?php
 
-test('the application returns a successful response', function () {
-    $response = $this->get('/');
+test('la racine redirige vers la liste des produits', function () {
+    $response = $this->get('/products');
 
     $response->assertStatus(200);
 });

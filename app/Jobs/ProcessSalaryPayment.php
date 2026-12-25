@@ -8,6 +8,8 @@ use App\Services\SalaryPaymentService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
+use App\Enums\PaymentStatus;
+use App\Notifications\SalaryPaymentFailed;
 use Throwable;
 
 class ProcessSalaryPayment implements ShouldQueue
@@ -33,7 +35,12 @@ class ProcessSalaryPayment implements ShouldQueue
             return; // supprimé ou désactivé entre-temps
         }
 
-        $payments->pay($employee, $this->period, $this->paidBy ? User::find($this->paidBy) : null);
+        $user = $this->paidBy ? User::find($this->paidBy) : null;
+        $payment = $payments->pay($employee, $this->period, $user);
+
+        if ($payment->status === PaymentStatus::Failed && $user) {
+            $user->notify(new SalaryPaymentFailed($payment));
+        }
     }
 
     // Appelée quand toutes les tentatives ont échoué
