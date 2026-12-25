@@ -7,8 +7,8 @@
     <p class="text-sm text-slate-500">{{ $payments->total() }} paiement(s)</p>
 </div>
 
-<div class="overflow-hidden rounded-xl bg-white shadow">
-    <table class="min-w-full divide-y divide-slate-200 text-sm">
+<div class="overflow-x-auto rounded-xl bg-white shadow">
+    <table class="w-full min-w-[48rem] divide-y divide-slate-200 text-sm">
         <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
             <tr>
                 <th class="px-4 py-3">Employé</th>

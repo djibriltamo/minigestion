@@ -1,8 +1,8 @@
-<div id="assistant" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 print:hidden">
+<div id="assistant" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3 print:hidden">
 
     {{-- Panneau de discussion --}}
     <div id="assistant-panel"
-         class="hidden w-[calc(100vw-3rem)] max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+         class="hidden w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
         <div class="flex items-center justify-between bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3 text-white">
             <div>
                 <p class="text-sm font-semibold">Assistant MiniGestion</p>
@@ -11,7 +11,7 @@
             <button type="button" id="assistant-close" aria-label="Fermer" class="rounded-lg p-1 text-lg leading-none hover:bg-white/20">✕</button>
         </div>
 
-        <div id="assistant-messages" class="h-80 space-y-3 overflow-y-auto px-4 py-4 text-sm"></div>
+        <div id="assistant-messages" class="h-[MIN(20REM,45VH)] space-y-3 overflow-y-auto px-4 py-4 text-sm"></div>
 
         <form id="assistant-form" class="flex gap-2 border-t border-slate-200 p-3">
             <input id="assistant-input" type="text" maxlength="1000" autocomplete="off"

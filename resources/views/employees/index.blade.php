@@ -2,13 +2,13 @@
 @section('title', 'Employés')
 
 @section('content')
-<div class="mb-6 flex items-center justify-between">
+<div class="page-header">
     <div>
         <h1 class="text-2xl font-bold">Employés et paie</h1>
         <p class="text-sm text-slate-500">{{ $employees->total() }} employé(s)</p>
     </div>
 
-    <div class="flex gap-2">
+    <div class="flex flex-wrap gap-2">
         <a href="{{ route('employees.create') }}" class="btn-primary">+ Ajouter un employé</a>
         <a href="{{ route('employees.pdf', ['period' => $period]) }}" class="btn-secondary">⬇ Exporter en PDF</a>
     </div>
@@ -52,8 +52,8 @@
     </button>
 </div>
 
-<div class="overflow-hidden rounded-xl bg-white shadow">
-    <table class="min-w-full divide-y divide-slate-200 text-sm">
+<div class="overflow-x-auto rounded-xl bg-white shadow">
+    <table class="w-full min-w-[48rem] divide-y divide-slate-200 text-sm">
         <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
             <tr>
                 <th class="px-4 py-3"><input type="checkbox" id="check-all" class="rounded border-slate-300"></th>
